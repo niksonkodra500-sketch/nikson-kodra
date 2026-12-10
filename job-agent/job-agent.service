@@ -1,0 +1,18 @@
+# systemd unit — install with: sudo cp job-agent.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now job-agent
+[Unit]
+Description=Live Job Agent (auto-restart)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/job-agent
+ExecStart=/usr/bin/node /opt/job-agent/live-agent.mjs --port 8787 --interval 10
+Restart=always
+RestartSec=5
+StandardOutput=append:/opt/job-agent/agent.log
+StandardError=append:/opt/job-agent/agent.log
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

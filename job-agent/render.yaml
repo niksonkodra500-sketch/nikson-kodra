@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: job-agent
+    runtime: node
+    buildCommand: ""
+    startCommand: node live-agent.mjs --port $PORT --interval 10
+    envVars:
+      - key: PORT
+        value: 10000
+    plan: free
+    autoDeploy: true

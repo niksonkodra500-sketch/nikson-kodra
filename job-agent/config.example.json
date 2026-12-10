@@ -1,0 +1,35 @@
+{
+  "keywords": [
+    "shofer",
+    "driver",
+    "kamion",
+    "truck",
+    "C category",
+    "CE",
+    "shofer kamioni",
+    "shofer kamioni CE"
+  ],
+  "locations": [
+    "Albania",
+    "Tirana",
+    "Durrës",
+    "Kosovo",
+    "North Macedonia",
+    "Montenegro"
+  ],
+  "sources": {
+    "indeed": true,
+    "remotive": true,
+    "eures": true,
+    "companyPages": [
+      {
+        "name": "Example Logistics",
+        "url": "https://example.com/careers",
+        "keyword": "driver"
+      }
+    ]
+  },
+  "output": { "json": "jobs.json", "csv": "jobs.csv" },
+  "delayMs": 1500,
+  "maxResultsPerSource": 50
+}

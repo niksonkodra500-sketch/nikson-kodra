@@ -1,0 +1,8 @@
+#cloud-config
+# Paste into Oracle VM "User data" (Advanced options) when creating the instance.
+# Then SSH in and run: sudo bash /opt/job-agent/bootstrap.sh <subdomain> <token>
+runcmd:
+  - apt-get update -y
+  - apt-get install -y curl wget git nodejs npm
+  - mkdir -p /opt/job-agent
+# NOTE: repo clone happens in bootstrap.sh; cloud-init just prepares the VM.
